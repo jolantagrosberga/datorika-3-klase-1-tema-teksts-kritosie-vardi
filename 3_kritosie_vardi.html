@@ -288,7 +288,7 @@ function nextTask(){
   clearCount();
   clearBlocks(); clearResult();
   $("sTask").textContent = (step+1) + " / " + TASKS_PER_ROUND;
-  $("sentence").innerHTML = task.pre + ' <span class="gap" id="gap">_______</span>' + task.post;
+  $("sentence").innerHTML = task.pre + ' <span class="gap" id="gap">&nbsp;</span>' + task.post;
   countdown(LEVELS[level].countdown, ()=>spawn());
 }
 
@@ -436,7 +436,7 @@ function setPaused(v){
 }
 
 function updatePauseBtn(){
-  const allowed = (level === "viegls" || level === "vidējs");
+  const allowed = (level === "viegls" || level === "vidējs") && running;   /* pirms spēles nerāda */
   $("pauseBtn").classList.toggle("hidden", !allowed);
   $("pauseBtn").disabled = !running;
   if(!allowed) setPaused(false);
